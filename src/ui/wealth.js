@@ -126,10 +126,10 @@ export function everything(d, ui) {
         ${tile('Investments', eur(e.investment_eur))}
         ${tile('Cash', eur(e.cash_eur))}
         ${tile('Pensions', eur(e.pension_eur))}
-        ${e.other_assets_eur ? tile('Other assets', eur(e.other_assets_eur)) : ''}
+        ${e.other_assets_eur ? tile('Owned assets (not counted)', eur(e.other_assets_eur)) : ''}
       </div>
       <p class="caption">Recomputed from the account columns, every account counted once: not the workbook’s own total, which no longer adds up. <b>This is not a net-worth statement</b>: it is what the workbook records, and it counts the household’s joint accounts from August 2026 onward.</p>
-      ${e.other_assets_eur ? `<p class="caption"><b>Other assets</b> (${e.other_assets_names.map(esc).join(', ')}) are added on top of the workbook, which has no column for them. They are kept under Portfolio → Other assets, where the value is looked up, and counted here rather than in the portfolio value because they sit in no brokerage account. Before the first lookup each is carried at what was paid for it, so the line below steps rather than drifts.</p>` : ''}
+      ${e.other_assets_eur ? `<p class="caption"><b>Owned assets — not counted in Everything you own.</b> ${e.other_assets_names.map(esc).join(', ')}: things you own that are not money. They are listed for the record at their current value, but left out of the total above and the line below, because a watch or a car is not something you would spend down and a car only loses value. They are kept under Portfolio → Other assets.</p>` : ''}
       <p class="caption">These are the figures your PC last published, on ${shortDate(e.published_at)}. Edits made in Excel since then arrive with its next publish, at 19:00.</p>
     </section>
     <section class="card chart-card">

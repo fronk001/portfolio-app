@@ -168,7 +168,7 @@ export function allocation(d) {
     <section class="card chart-card">
       <div class="readout map-readout" aria-live="polite"></div>
       <div class="map-box"></div>
-      <p class="caption">Tile size is the share of the portfolio; colour is the unrealized P&amp;L (red a loss, green a gain, at its strongest from ±40%). Cash is sized like any other position but left uncoloured: it has no P&amp;L of its own. These weights cover the whole ${eur(a.total_value_eur)} at the top of the page.${a.other_assets_eur ? ` Your other assets (${eur(a.other_assets_eur)}) are not on the map and not in that total: they count under Wealth, with everything you own.` : ''}</p>
+      <p class="caption">Tile size is the share of the portfolio; colour is the unrealized P&amp;L (red a loss, green a gain, at its strongest from ±40%). Cash is sized like any other position but left uncoloured: it has no P&amp;L of its own. These weights cover the whole ${eur(a.total_value_eur)} at the top of the page.${a.other_assets_eur ? ` Your other assets (${eur(a.other_assets_eur)}) are not on the map and not in that total: they are listed under Wealth as owned assets, not counted in the total.` : ''}</p>
     </section>
     <section class="block">
       <ul class="ranks">${rows}</ul>

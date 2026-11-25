@@ -203,7 +203,7 @@ try {
   check('Wealth opens on Everything you own, its total at the top', /Everything you own/.test(doc().querySelector('.hero').textContent) && /€/.test(doc().querySelector('.hero .big').textContent));
   check('Wealth has its own three tabs', doc().querySelectorAll('.tabs a').length === 3 && doc().querySelector('.tabs a.on').getAttribute('href') === '#/wealth');
   check('its chart opens on the tracker’s window, 1Y', doc().querySelector(`.pill.on[data-v="${W.default}"]`) && W.default === '1Y');
-  check('the investments, cash, pensions and other assets are tiles', doc().querySelectorAll('.tiles .tile').length === 4 && /Other assets/.test(doc().querySelector('.tiles').textContent));
+  check('the investments, cash, pensions and owned assets are tiles', doc().querySelectorAll('.tiles .tile').length === 4 && /Owned assets/.test(doc().querySelector('.tiles').textContent));
   for (const pill of W.pills) {
     tap('wealth-window', pill);
     const points = doc().querySelectorAll('.chart-box .point').length;
