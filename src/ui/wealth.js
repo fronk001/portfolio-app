@@ -3,7 +3,7 @@
 // evening of 26 Oct 2026).
 //
 // Nothing is worked out here either. Every window the tracker's pills offer
-// (3M to All) arrives worked out, each total, average and count finished
+// (3M to All, and each year) arrives worked out, each total, average and count finished
 // (the tracker's src/engine.py, held to its Streamlit facade by
 // tests/test_engine.py); this file lays the figures out and words them as the
 // tracker does. A window of your own (the tracker's Custom) stays in the
@@ -30,7 +30,7 @@ const tracker = (section) => `${TRACKER_URL}?app=wealth&amp;section=${encodeURIC
 const chosen = (w, ui) => (w.pills.includes(ui.wealthWindow) ? ui.wealthWindow : w.default);
 const windowPills = (w, ui) => pills('wealth-window', w.pills, chosen(w, ui), 'Window');
 const ownWindow = (section) => `
-  <p class="caption">A window of your own, or one particular year: <a href="${tracker(section)}" target="_blank" rel="noopener">Custom, in the full tracker</a>.</p>`;
+  <p class="caption">A window of your own: <a href="${tracker(section)}" target="_blank" rel="noopener">Custom, in the full tracker</a>.</p>`;
 
 const note = (html) => `<section class="card note-card"><p class="empty">${html}</p></section>`;
 // Coloured as written: whole euros, so −€0.28 is a plain €0, not a red one.

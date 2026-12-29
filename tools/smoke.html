@@ -77,7 +77,7 @@ try {
 
   for (const metric of ['Value', 'Return %', 'P&L']) {
     tap('metric', metric);
-    for (const range of ['1W', '1M', '3M', '6M', 'YTD', '1Y', '3Y', 'All']) {
+    for (const range of ['1W', '1M', '3M', '6M', 'YTD', '1Y', '3Y', 'All', '2025', '2024']) {
       tap('range', range);
       if (metric !== 'Return %') {
         check(`${metric} over ${range} draws`, drawn());
@@ -206,9 +206,14 @@ try {
   check('the investments, cash, pensions and owned assets are tiles', doc().querySelectorAll('.tiles .tile').length === 4 && /Owned assets/.test(doc().querySelector('.tiles').textContent));
   for (const pill of W.pills) {
     tap('wealth-window', pill);
+    if (!W.everything.windows[pill].rows.length) {
+      check(`everything you own in ${pill}, before the workbook, says so`, /The workbook has no rows in/.test(text()));
+      continue;
+    }
     const points = doc().querySelectorAll('.chart-box .point').length;
     check(`everything you own over ${pill} draws its ${W.everything.windows[pill].rows.length} rows`, drawn() && points === W.everything.windows[pill].rows.length && /everything you own (rose|fell) by/.test(doc().body.textContent));
   }
+  tap('wealth-window', 'All');
   tap('wealth-rows');
   check('the rows that do not add up open', doc().querySelectorAll('.dtable tbody tr').length === W.everything.disagreements.length);
   check('the footer says when the PC published the workbook', /published it on 23 Oct 2026 at 19:00/.test(doc().querySelector('.facts').textContent));
@@ -219,9 +224,14 @@ try {
   for (const pill of W.pills) {
     tap('wealth-window', pill);
     const s = W.savings[pill];
+    if (!s.saved_monthly) {
+      check(`savings vs stock gains in ${pill}, with nothing on record, says so`, !doc().querySelector('.chart-box svg') && doc().querySelector('.note-card, .empty'));
+      continue;
+    }
     const bars = s.saved_monthly.filter((v) => v != null).length + s.gained_monthly.filter((v) => v != null).length;
     check(`savings vs stock gains over ${pill}: two lines, ${bars} bars`, drawn() && doc().querySelectorAll('.chart-box svg path').length === 2 && doc().querySelectorAll('.bars-box rect.bar').length === bars);
   }
+  tap('wealth-window', 'All');
   check('the month still running is faded, both its bars', doc().querySelectorAll('.bars-box rect.bar[fill-opacity]').length === 2 && /still running/.test(doc().body.textContent));
   check('the months left out are said', /Left out: 16 months had spending but no salary/.test(doc().body.textContent));
   const barsSvg = doc().querySelector('.bars-box svg');

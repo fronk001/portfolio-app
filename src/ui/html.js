@@ -14,10 +14,16 @@ export const CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="no
 export const TRACKER_URL = 'https://portfolio-tracker-fronk.streamlit.app/';
 
 // A row of choices, one of them on.
-export const pills = (act, options, current, label) => `
-  <div class="pills" role="group" aria-label="${label}">${options.map((o) => `
+const pillRow = (act, options, current, label, cls = '') => `
+  <div class="pills${cls}" role="group" aria-label="${label}">${options.map((o) => `
     <button class="pill${o === current ? ' on' : ''}" data-act="${act}" data-v="${esc(o)}" aria-pressed="${o === current}">${esc(o)}</button>`).join('')}
   </div>`;
+// Calendar years get a row of their own under the other ranges.
+export const pills = (act, options, current, label) => {
+  const years = options.filter((o) => /^\d{4}$/.test(o));
+  const rest = options.filter((o) => !years.includes(o));
+  return pillRow(act, rest, current, label) + (years.length ? pillRow(act, years, current, `${label}, by year`, ' by-year') : '');
+};
 
 // Green for a gain, red for a loss: the sign is written as well.
 export const signedClass = (v) => `class="${tone(v)}"`;

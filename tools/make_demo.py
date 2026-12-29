@@ -189,8 +189,8 @@ def build_documents():
     benchmarks = build_benchmarks(rng, frame.index)
     closes = {name: pd.Series(v, index=frame.index, dtype=float) for name, v in benchmarks.items()}
     money, risk = {}, {}
-    for choice in engine.FIXED_RANGES:
-        window = frame.loc[frame.index >= engine.range_start(choice, frame.index)]
+    for choice in engine.all_ranges(frame.index):
+        window = frame.loc[engine.range_mask(choice, frame.index)]
         solved = calculations.money_weighted_series(window, frame["income_eur"].loc[window.index])
         money[choice] = {"from": f"{window.index[0]:%Y-%m-%d}", "values": engine._column(solved, 4)}
         # the engine's own Risk panel; the indexes' late start leaves them out of All
@@ -719,7 +719,7 @@ def expected(documents):
     bench = pd.Series(series["benchmarks_eur"]["S&P 500"], index=index, dtype=float)
     cum_div = income.cumsum()
 
-    windows = {c: (engine.range_start(c, index), index.max()) for c in engine.FIXED_RANGES}
+    windows = {c: (engine.range_start(c, index), engine.range_end(c, index)) for c in engine.all_ranges(index)}
     windows["custom"] = (pd.Timestamp(CUSTOM[0]), pd.Timestamp(CUSTOM[1]))
     out = {"custom": list(CUSTOM), "windows": {}}
     for name, (start, end) in windows.items():
@@ -786,13 +786,13 @@ def expected_screens(documents):
     for pos in picks:
         history = _history_back(documents, pos["isin"])
         ranges = {}
-        for choice in engine.FIXED_RANGES:
-            start = engine.range_start(choice, history.index)
-            window = history[history.index >= start]
+        for choice in engine.all_ranges(history.index):
+            start, end = engine.range_start(choice, history.index), engine.range_end(choice, history.index)
+            window = history[(history.index >= start) & (history.index <= end)]
             ranges[choice] = {
                 "first": f"{window.index[0]:%Y-%m-%d}", "last": f"{window.index[-1]:%Y-%m-%d}",
                 "points": len(window), "first_price": float(window.iloc[0]),
-                "trades": sum(start <= pd.Timestamp(t[0]) <= history.index.max() for t in pos["trades"]),
+                "trades": sum(start <= pd.Timestamp(t[0]) <= end for t in pos["trades"]),
             }
         out[pos["isin"]] = ranges
     parts = sorted(n for n in documents if n.startswith("prices-"))

@@ -93,7 +93,7 @@ test('the daily lines (Cash, dividends) end where the engine says', () => {
 });
 
 test('Money % comes from the engine, laid over its own range', () => {
-  for (const choice of F.FIXED) {
+  for (const choice of [...F.FIXED, ...F.yearsOf(s.days)]) {
     const w = F.rangeWindow(s, choice);
     const m = F.moneyReturn(s, choice, w.first, w.last);
     ok(m && m.length === w.last - w.first + 1, choice);

@@ -143,8 +143,11 @@ function returnChart(s, ui, first, last, days) {
   else if (ui.method === F.TIME) mine = F.timeReturn(cols.twr_index, first, last);
   else mine = ui.range === F.CUSTOM ? null : F.moneyReturn(s, ui.range, first, last);
 
+  if (ui.method === F.MONEY && F.isYear(ui.range) && !(s.money_weighted_pct && s.money_weighted_pct[ui.range])) {
+    return { empty: 'Money % for a single year comes with the next run of the cloud engine.' };
+  }
   if (ui.method === F.MONEY && ui.range === F.CUSTOM) {
-    return { empty: 'Money % is worked out ahead for the fixed ranges, 1W to All. For a range of your own, use Simple % or Time %.' };
+    return { empty: 'Money % is worked out ahead for the fixed ranges, 1W to All, and for each year. For a range of your own, use Simple % or Time %.' };
   }
   // One solved point is a dot, not a line: 1M sits right on the 30-day warm-up.
   if (!mine || mine.filter((v) => v != null).length < 2) {
@@ -187,7 +190,7 @@ function overview(d, ui) {
   const cols = s.columns;
   const w = F.rangeWindow(s, ui.range, ui.custom);
   const controls = `
-    ${pills('range', F.RANGES, ui.range, 'Range')}
+    ${pills('range', F.rangesFor(s.days), ui.range, 'Range')}
     ${ui.range === F.CUSTOM ? customDates(s, ui) : ''}
     ${pills('metric', F.METRICS, ui.metric, 'What to show')}
     ${ui.metric === 'Return %' ? `
@@ -274,10 +277,10 @@ function riskSentence(r) {
 function risk(s, ui) {
   let body;
   const r = s.risk && s.risk[ui.range];
-  if (!s.risk) {
+  if (!s.risk || (F.isYear(ui.range) && !(ui.range in s.risk))) {
     body = '<p class="caption">Risk comes with the next run of the cloud engine.</p>';
   } else if (ui.range === F.CUSTOM) {
-    body = `<p class="caption">Risk is worked out ahead for the fixed ranges, 1W to All. For a range of your own, <a href="${TRACKER_URL}" target="_blank" rel="noopener">the full tracker</a> has it.</p>`;
+    body = `<p class="caption">Risk is worked out ahead for the fixed ranges, 1W to All, and for each year. For a range of your own, <a href="${TRACKER_URL}" target="_blank" rel="noopener">the full tracker</a> has it.</p>`;
   } else if (!r) {
     body = `<p class="caption">Pick 3M or longer to see risk: over ${esc(ui.range)} there are too few days for the swings to mean anything.</p>`;
   } else {
@@ -314,6 +317,7 @@ const RANGE_WORDS = {
 };
 
 function rangeLabel(ui, days) {
+  if (F.isYear(ui.range)) return `In ${ui.range}`;
   if (ui.range !== F.CUSTOM) return RANGE_WORDS[ui.range];
   return `${longDay(days[0])} to ${longDay(days[days.length - 1])}`;
 }

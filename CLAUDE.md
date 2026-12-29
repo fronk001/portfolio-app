@@ -56,6 +56,11 @@ Single user, non-technical: explain things plainly, in prose.
   engine's `series.risk[range]`; nothing worked out here. Too short a range,
   Custom (links to the tracker) and figures from before the engine sent it
   (`?demo=old`) each say so in a sentence; the smoke test checks all three.
+- ✅ 29 Dec 2026: every chart with ranges has a button per **calendar year**
+  (`F.yearsOf`, a row of its own), 1 January to 31 December or today; the
+  engine sends Money %, Risk and Wealth's windows for each year. The P&L line
+  now starts from zero at the range's first day (`F.pnlOver`), so the years
+  add up to All.
 - Not built: Money % against a benchmark (the engine would have to solve it;
   the screen says so), a Wealth window of your own (Custom: too many to work
   out ahead; each screen links to the tracker's). Log a trade, imports, the

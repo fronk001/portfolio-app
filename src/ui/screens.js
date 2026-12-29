@@ -61,10 +61,13 @@ function priceChart(pos, entry, ui) {
   const history = F.priceHistory(entry);
   const last = history.days[history.days.length - 1];
   const custom = ui.posCustom || { from: F.rangeStart('3M', history.days), to: last };
-  const w = F.rangeWindow(history, ui.posRange, custom);
+  // a year picked on one holding may be one another was never priced in
+  const ranges = F.rangesFor(history.days);
+  const range = ranges.includes(ui.posRange) ? ui.posRange : '3M';
+  const w = F.rangeWindow(history, range, custom);
   const controls = `
-    ${pills('pos-range', F.RANGES, ui.posRange, 'Range')}
-    ${ui.posRange === F.CUSTOM ? `
+    ${pills('pos-range', ranges, range, 'Range')}
+    ${range === F.CUSTOM ? `
     <div class="dates">
       <label>From<input type="date" data-act="pos-from" min="${entry.from}" max="${F.dayString(last)}" value="${F.dayString(custom.from)}"></label>
       <label>To<input type="date" data-act="pos-to" min="${entry.from}" max="${F.dayString(last)}" value="${F.dayString(custom.to)}"></label>

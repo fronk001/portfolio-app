@@ -18,6 +18,16 @@ test('a custom range is held inside the record', () => {
   eq(F.customWindow(s, F.parseDay('2025-01-01'), F.parseDay('2027-01-01')), { first: 0, last: 9 });
 });
 
+test('a year runs from 1 January to 31 December, or to the last day there is', () => {
+  const s = series(days('2024-12-30', 400)); // to 2 Feb 2026
+  eq(F.yearsOf(s.days), ['2026', '2025', '2024']);
+  const ends = (y) => { const w = F.rangeWindow(s, y); return [s.dates[w.first], s.dates[w.last]]; };
+  eq(ends('2025'), ['2025-01-01', '2025-12-31']);
+  eq(ends('2024'), ['2024-12-30', '2024-12-31']);
+  eq(ends('2026'), ['2026-01-01', '2026-02-02']);
+  eq(F.rangeWindow(s, '2019'), null);
+});
+
 test('Simple % is undefined, not zero, with no money committed', () => {
   const r = F.simpleReturn([0, 0, 100], [0, 0, 100], null, 0, 2);
   eq(r, [null, null, 0]);

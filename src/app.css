@@ -154,6 +154,9 @@ code { font-size: 13px; background: var(--rest); padding: 1px 5px; border-radius
   min-height: 36px; padding: 0 11px; border-radius: 999px; border: 1.5px solid var(--line);
   background: var(--card); font-size: 14px; font-weight: 600; cursor: pointer; color: var(--neutral-ink);
 }
+/* calendar years: one row, however many, on the narrowest phone */
+.pills.by-year { flex-wrap: nowrap; gap: 5px; }
+.pills.by-year .pill { flex: 1 1 0; max-width: 64px; min-width: 0; padding-left: 0; padding-right: 0; text-align: center; }
 .pill.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

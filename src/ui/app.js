@@ -38,7 +38,7 @@ let bars = null;
 // The same choices from the address, for a bookmark and for the screenshot
 // and smoke-test tools: ?range=1Y&metric=Return %25&method=Simple %25.
 const asked = new URLSearchParams(location.search);
-if (F.RANGES.includes(asked.get('range'))) ui.range = asked.get('range');
+if (F.RANGES.includes(asked.get('range')) || F.isYear(asked.get('range') || '')) ui.range = asked.get('range');
 if (F.METRICS.includes(asked.get('metric'))) ui.metric = asked.get('metric');
 if (F.METHODS.includes(asked.get('method'))) ui.method = asked.get('method');
 if (asked.get('bench')) ui.bench = asked.get('bench');

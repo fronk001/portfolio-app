@@ -40,8 +40,19 @@ function shiftMonths(ms, n) {
   return Date.UTC(y, m, Math.min(d.getUTCDate(), daysInMonth(y, m)));
 }
 
+export const isYear = (choice) => /^\d{4}$/.test(choice);
+
+// app.year_ranges: a pill for each calendar year with a day in it, newest first.
+export function yearsOf(days) {
+  return [...new Set(days.map((d) => new Date(d).getUTCFullYear()))].sort((a, b) => b - a).map(String);
+}
+
+// Every pill a chart over these days offers.
+export const rangesFor = (days) => [...FIXED, CUSTOM, ...yearsOf(days)];
+
 // app.range_start: measured from the series' own last day, not from today.
 export function rangeStart(choice, days) {
+  if (isYear(choice)) return Date.UTC(+choice, 0, 1);
   const last = days[days.length - 1];
   switch (choice) {
     case '1W': return last - 7 * DAY;
@@ -157,7 +168,8 @@ export function customWindow(s, start, end) {
 
 export function rangeWindow(s, choice, custom) {
   if (choice === CUSTOM) return customWindow(s, custom.from, custom.to);
-  return windowOf(s, rangeStart(choice, s.days));
+  // app.range_end: a year ends with itself, everything else with the series
+  return windowOf(s, rangeStart(choice, s.days), isYear(choice) ? Date.UTC(+choice, 11, 31) : Infinity);
 }
 
 // calculations.simple_return_series: gain over the money committed so far,
