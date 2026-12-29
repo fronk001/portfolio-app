@@ -75,7 +75,7 @@ try {
   await until(drawn, 'the first chart');
   check('it opens on 1W and on value', doc().querySelector('.pill.on[data-v="1W"]') && doc().querySelector('.pill.on[data-v="Value"]'));
 
-  for (const metric of ['Value', 'Return %', 'Total P&L']) {
+  for (const metric of ['Value', 'Return %', 'P&L']) {
     tap('metric', metric);
     for (const range of ['1W', '1M', '3M', '6M', 'YTD', '1Y', '3Y', 'All']) {
       tap('range', range);

@@ -39,9 +39,10 @@ test('the simulated benchmark buys the same money into the index', () => {
   eq(r, [0, 50]);
 });
 
-test('Total P&L counts dividends from before the range too', () => {
+test('P&L over a range leaves out what was made before it', () => {
   const cols = { value_eur: [100, 110, 120], net_invested_eur: [100, 100, 100], income_eur: [3, 0, 2] };
-  eq(F.totalPnl(cols, 1, 2), [13, 25]);
+  eq(F.pnlOver(cols, 1, 2), [0, 12]);
+  eq(F.pnlOver(cols, 0, 2), [3, 13, 25], 'the whole record keeps its first day');
 });
 
 test('names lose the broker’s capitals but keep their abbreviations', () => {

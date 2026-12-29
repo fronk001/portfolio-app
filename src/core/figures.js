@@ -18,7 +18,7 @@ const DAY = 86400000;
 export const FIXED = ['1W', '1M', '3M', '6M', 'YTD', '1Y', '3Y', 'All'];
 export const CUSTOM = 'Custom';
 export const RANGES = [...FIXED, CUSTOM];
-export const METRICS = ['Value', 'Return %', 'Total P&L'];
+export const METRICS = ['Value', 'Return %', 'P&L'];
 export const SIMPLE = 'Simple %';
 export const TIME = 'Time %';
 export const MONEY = 'Money %';
@@ -219,14 +219,16 @@ export function benchmarkSimple(aligned, value, invested, first, last) {
   return simpleReturn(simValue, invested, null, first, last);
 }
 
-// Value - money put in + every dividend so far: the Total P&L line.
-export function totalPnl(cols, first, last) {
+// calculations.pnl_over_window: value - money put in + dividends, less what
+// had already been made when the range opens. A range from the first day on
+// record starts from nothing, so All is everything ever made.
+export function pnlOver(cols, first, last) {
+  const before = first === 0 ? 0 : cols.value_eur[first] - cols.net_invested_eur[first];
   let dividends = 0;
-  for (let i = 0; i < first; i++) dividends += cols.income_eur[i] || 0;
   const out = [];
   for (let i = first; i <= last; i++) {
-    dividends += cols.income_eur[i] || 0;
-    out.push(cols.value_eur[i] - cols.net_invested_eur[i] + dividends);
+    if (i > first || first === 0) dividends += cols.income_eur[i] || 0;
+    out.push(cols.value_eur[i] - cols.net_invested_eur[i] + dividends - before);
   }
   return out;
 }

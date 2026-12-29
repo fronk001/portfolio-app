@@ -39,7 +39,7 @@ export const EXPECTED = {
      1.430284
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 354.37,
    "change": {
     "value": 354.37,
     "cash": 55.23,
@@ -80,7 +80,7 @@ export const EXPECTED = {
      -2.654349
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 1768.1,
    "change": {
     "value": 2168.1,
     "cash": 203.33,
@@ -145,7 +145,7 @@ export const EXPECTED = {
      -6.955217
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 3507.89,
    "change": {
     "value": 4595.5,
     "cash": 110.64,
@@ -234,7 +234,7 @@ export const EXPECTED = {
      -13.465066
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 1721.76,
    "change": {
     "value": 3901.56,
     "cash": -319.58,
@@ -359,7 +359,7 @@ export const EXPECTED = {
      -7.276446
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 2236.34,
    "change": {
     "value": 5519.54,
     "cash": 251.28,
@@ -508,7 +508,7 @@ export const EXPECTED = {
      -2.509842
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 4415.38,
    "change": {
     "value": 8803.26,
     "cash": -201.65,
@@ -873,7 +873,7 @@ export const EXPECTED = {
      5.809472
     ]
    ],
-   "pnl_last": 2602.48,
+   "pnl_last": 2596.29,
    "change": {
     "value": 20942.33,
     "cash": -338.08,
@@ -1507,7 +1507,7 @@ export const EXPECTED = {
      7.235421
     ]
    ],
-   "pnl_last": -4240.8,
+   "pnl_last": -3596.81,
    "change": {
     "value": 10286.92,
     "cash": 145.36,

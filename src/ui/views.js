@@ -218,13 +218,16 @@ function overview(d, ui) {
       lines: [{ values: value, color: BLUE }],
       readout: (i) => `<b>${longDay(days[i])}</b><span class="k" style="--c:${BLUE}">Value ${eur(value[i])}</span><span class="plain">put in ${eur(putIn[i])}</span>`,
     };
-  } else if (ui.metric === 'Total P&L') {
-    const pnl = F.totalPnl(cols, first, last);
+  } else if (ui.metric === 'P&L') {
+    const pnl = F.pnlOver(cols, first, last);
+    const made = pnl[pnl.length - 1];
+    headline = `<p class="headline ${tone(made)}">${signedEur(made)}</p>`;
+    notes.push('Made since the start of the range. The Total P&amp;L at the top counts from your first trade.');
     chart = {
-      label: 'Total profit and loss',
+      label: 'Profit and loss over the range',
       days, yLabel: axisEur, xLabel: axisDay, zero: Math.min(...pnl) <= 0,
       lines: [{ values: pnl, color: BLUE }],
-      readout: (i) => `<b>${longDay(days[i])}</b><span class="k" style="--c:${BLUE}">Total P&amp;L <span ${signedClass(pnl[i])}>${signedEur(pnl[i])}</span></span>`,
+      readout: (i) => `<b>${longDay(days[i])}</b><span class="k" style="--c:${BLUE}">P&amp;L <span ${signedClass(pnl[i])}>${signedEur(pnl[i])}</span></span>`,
     };
   } else {
     const r = returnChart(s, ui, first, last, days);

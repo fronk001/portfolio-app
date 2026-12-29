@@ -736,7 +736,7 @@ def expected(documents):
             "time_last": round(float(100 * (twr.iloc[last] / twr.iloc[first] - 1)), 6),
             "bench_time": _sample(100 * (aligned / base - 1)),
             "bench_simple": _sample(calculations.simple_return_series(simulated)),
-            "pnl_last": round(float(frame["value_eur"].iloc[last] - frame["net_invested_eur"].iloc[last] + cum_div.iloc[last]), 6),
+            "pnl_last": round(float(calculations.pnl_over_window(frame, cum_div, frame.index[first:last + 1]).iloc[-1]), 6),
             "change": {
                 "value": round(float(frame["total_value_eur"].iloc[last] - frame["total_value_eur"].iloc[first]), 6),
                 "cash": round(float(frame["cash_eur"].iloc[last] - frame["cash_eur"].iloc[first]), 6),

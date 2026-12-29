@@ -15,7 +15,7 @@ Single user, non-technical: explain things plainly, in prose.
 
 - ✅ Live at https://fronk001.github.io/portfolio-app/ (morning of 26 Oct):
   Overview (header, performance chart with 1W…All + Custom, Value / Return % /
-  Total P&L, Simple / Time / Money %, benchmarks, quarterly grid) and Holdings.
+  P&L, Simple / Time / Money %, benchmarks, quarterly grid) and Holdings.
   Sign-in, Firebase reading, offline copy.
 - ✅ Built and tested the evening of 26 Oct, live from the first push after
   that: the other six Portfolio screens, from the engine's `screens` and

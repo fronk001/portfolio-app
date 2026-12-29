@@ -47,8 +47,8 @@ for (const [name, want] of Object.entries(EXPECTED.windows)) {
     sampled('bench_simple', F.benchmarkSimple(aligned, cols.value_eur, cols.net_invested_eur, w.first, w.last), want.bench_simple);
   });
 
-  test(`${name}: Total P&L and the period's change match`, () => {
-    const pnl = F.totalPnl(cols, w.first, w.last);
+  test(`${name}: P&L and the period's change match`, () => {
+    const pnl = F.pnlOver(cols, w.first, w.last);
     ok(close(pnl[pnl.length - 1], want.pnl_last), `pnl ${pnl[pnl.length - 1]} vs ${want.pnl_last}`);
     const c = F.periodChange(cols, w.first, w.last);
     ok(close(c.value, want.change.value) && close(c.cash, want.change.cash) && close(c.deposits, want.change.deposits),
