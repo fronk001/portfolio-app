@@ -375,7 +375,7 @@ export function realized(d, ui) {
 
   const rows = list.map((p) => {
     const open = ui.open === p.isin;
-    const status = p.still_open ? `Partly sold · ${shares(p.quantity)} still held` : 'Sold in full';
+    const status = p.still_open ? `Partly sold · ${shares(p.quantity)} still held` : 'Closed';
     const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     return `
     <li class="holding${open ? ' open' : ''}">
